@@ -264,11 +264,16 @@ const ICONS = {
   ),
 };
 
-const ALIASES = { react: 'ReactJs', reactjs: 'ReactJs' };
+const ALIASES = {
+  react: 'ReactJs',
+  reactjs: 'ReactJs',
+  scikitlearn: 'Scikit',
+  huggingfacetransformers: 'Transformers',
+};
 
 export default function SkillIcon({ name, size = 16 }) {
   const norm = String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const target = ALIASES[norm] || name;
+  const target = name === 'C++' ? 'Cpp' : ALIASES[norm] || name;
   const key = Object.keys(ICONS).find(
     k => k.toLowerCase().replace(/[^a-z0-9]/g, '') === String(target).toLowerCase().replace(/[^a-z0-9]/g, '')
   );

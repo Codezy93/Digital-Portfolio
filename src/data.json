@@ -66,16 +66,16 @@
     "modelSkipStart": 10
   },
   "stats": [
-    { "v": "3.68",  "l": "GPA · MSAI · NEU" },
-    { "v": "120",  "l": "CAMERAS · LIVE CV PIPELINE" },
-    { "v": "0.81", "l": "DICE · 3D BRAIN SEGMENTATION" },
-    { "v": "0.74", "l": "MRR · RETRIEVAL EVAL" }
+    { "v": "6",   "l": "YEARS · COMPUTER SCIENCE" },
+    { "v": "2nd", "l": "OF 22 TEAMS · MLOPS EXPO" },
+    { "v": "3",   "l": "HACKATHONS · BOSTON & BENGALURU" },
+    { "v": "3",   "l": "CITIES · Boston, Mumbai, Bhopal" }
   ],
   "index": {
     "items": [
-      { "n": "01", "t": "SELECTED WORK",   "m": "08 PROJECTS",        "id": "work" },
-      { "n": "02", "t": "STACK & TOOLKIT", "m": "45+ TECHS",          "id": "stack" },
-      { "n": "03", "t": "EXPERIENCE",      "m": "MOBINEXT AI · 2024", "id": "experience" },
+      { "n": "01", "t": "SELECTED WORK",   "m": "07 PROJECTS",        "id": "work" },
+      { "n": "02", "t": "STACK & TOOLKIT", "m": "55 TECHS",          "id": "stack" },
+      { "n": "03", "t": "EXPERIENCE",      "m": "NONSTOP HEALTH · 2026", "id": "experience" },
       { "n": "04", "t": "EDUCATION",       "m": "NEU · VIT",          "id": "foundation" },
       { "n": "05", "t": "CONTACT",         "m": "OPEN FOR ROLES",     "id": "connect" }
     ],
@@ -86,7 +86,7 @@
       "rows": [
         { "k": "Role",     "v": "AI/ML Engineer · Intern" },
         { "k": "Focus",    "v": "Machine Learning · MLOps" },
-        { "k": "Location", "v": "Boston, MA · Open to relocate" },
+        { "k": "Location", "v": "Boston, MA" },
         { "k": "Now",      "v": "M.S. AI @ Northeastern · 2nd year" }
       ],
       "cta": { "label": "Get in touch", "id": "connect" }
@@ -105,115 +105,136 @@
     },
     "projects": [
       {
-        "id": "neuromap", "num": "01", "year": "2025",
-        "title": "NeuroMap", "tag": "Medical Imaging · 3D Segmentation",
-        "blurb": "3D brain-tumor segmentation with voxel-level uncertainty quantification — 0.81 Dice with Monte Carlo Dropout entropy maps for safer clinical review.",
-        "stack": ["PyTorch", "MONAI", "FastAPI", "Next.js", "Plotly", "W&B"],
-        "thumb": "/neuromap.png",
-        "details": {
-          "role": "Solo build", "duration": "Ongoing", "team": "1",
-          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/NeuroMap" }],
-          "problem": "Standard 3D segmentation models output deterministic masks, leaving clinicians no signal about where the model is uncertain — a problem at tumor boundaries where errors matter most. Volumes also exceed single-pass GPU memory, making naive inference infeasible.",
-          "approach": "Built a 3D U-Net inference pipeline using MONAI sliding-window patching with mixed precision to handle 4-channel NIfTI volumes on a single GPU. Replaced deterministic outputs with Monte Carlo Dropout, running multiple stochastic forward passes per volume to compute voxel-level entropy and variance. Wrapped the model in a FastAPI inference service with a Next.js client for interactive 3D point-cloud reconstruction and slice-by-slice overlays.",
-          "results": "Achieved 0.81 validation Dice while delivering interpretable uncertainty maps that highlight high-risk tumor edges. End-to-end inference runs on a single GPU; the web UI makes results inspectable for non-technical reviewers."
-        }
-      },
-      {
-        "id": "secondbrain", "num": "02", "year": "2025",
-        "title": "Second Brain", "tag": "Retrieval · Local LLMs",
-        "blurb": "Local-first RAG over a 500-document Obsidian vault. 0.74 MRR, 88% top-3, 96% top-5 across 84 evaluation queries — measured, not vibes.",
-        "stack": ["Python", "Ollama", "ChromaDB", "FastAPI", "LangChain", "sentence-transformers"],
-        "thumb": "/secondbrain.png",
-        "details": {
-          "role": "Solo build", "duration": "Ongoing", "team": "1",
-          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/Second-Brain" }],
-          "problem": "Personal knowledge bases are valuable enough that I didn't want them flowing through third-party inference APIs. And LLM-on-notes tools are usually evaluated by gut feel — not a real basis for iterating on retrievers.",
-          "approach": "Built a fully local retrieval system over an Obsidian vault using Ollama for inference and ChromaDB for vector search with nomic-embed-text embeddings. Designed a FastAPI backend with streaming SSE responses and source attribution so every answer carries citation links back to the source notes. Wrote a formal evaluation harness with 84 labeled queries spanning 20 domains, measuring top-k hit rate and MRR to enable reproducible comparisons across embedding models and chunking strategies.",
-          "results": "0.74 MRR, 88% top-3 hit rate, 96% top-5 hit rate over a 500-document corpus. Every response is grounded with source citations, and the eval harness lets me swap retrievers and measure the delta instead of guessing."
-        }
-      },
-      {
-        "id": "glassbox", "num": "03", "year": "2025",
-        "title": "GlassBox", "tag": "XAI · Algorithmic Compliance",
-        "blurb": "Credit-default system built around algorithmic trust — Explainable Boosting Machine, DiCE counterfactuals verified by Z3, conformal prediction bounds.",
-        "stack": ["PyTorch", "FastAPI", "React", "DiCE", "InterpretML", "Z3 Solver"],
-        "thumb": "/glassbox.png",
-        "details": {
-          "role": "Solo build", "duration": "2 months", "team": "1",
-          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/GlassBox" }],
-          "problem": "Credit-default models that beat baselines on AUC are useless in regulated settings if you can't explain a denial or give applicants a path to approval. Most XAI tooling produces post-hoc rationalizations rather than mathematically sound recourse.",
-          "approach": "Trained an Explainable Boosting Machine as the core classifier, prioritizing interpretability over deep-learning AUC. Built an automated recourse engine using DiCE for counterfactual generation and Z3 formal verification to guarantee the counterfactuals are actually feasible. Layered on a governance suite with Demographic Parity fairness audits, Split Conformal Prediction bounds, and stability simulations for drift and privacy budgets (epsilon=1.0).",
-          "results": "Achieved 0.8961 AUC, beating standard deep-learning baselines on this task. Every prediction ships with a fairness check, calibrated uncertainty bound, and a verified counterfactual the user can act on."
-        }
-      },
-      {
-        "id": "mintsage", "num": "04", "year": "2025",
-        "title": "Mint Sage", "tag": "Applied ML · Full-Stack",
-        "blurb": "AI personal-finance assistant with a hybrid ML + rule-based pipeline for noisy transaction text. 92% categorization accuracy on real bank data.",
-        "stack": ["Python", "Scikit-Learn", "Node.js", "React", "Next.js", "Supabase"],
+        "id": "mintsage",
+        "num": "01",
+        "year": "2026",
+        "title": "MintSage v2: Personal Finance Assistant",
+        "tag": "Agentic AI · Personal Finance",
+        "blurb": "A multi-agent AI finance assistant whose agents call finance tools for exact figures instead of guessing, with safety checks against made-up answers.",
+        "stack": ["Python", "LangGraph", "Llama 3.2 3B", "Ollama", "Gemini API", "FastAPI", "Next.js", "PostgreSQL", "Plaid"],
         "thumb": "/mintsage.png",
         "details": {
-          "role": "Solo build", "duration": "6 weeks", "team": "1",
+          "role": "Solo build (v2 rebuild of a team project)",
+          "duration": "3 months",
+          "team": "1",
           "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/MintSage" }],
-          "problem": "Bank transaction strings are noisy and adversarial — pure ML classifiers misclassify high-stakes edge cases (rent, taxes, transfers) that users won't tolerate getting wrong, and pure rule-based systems can't keep up with merchant-name drift.",
-          "approach": "Built a hybrid pipeline combining supervised classification with a rule-based fallback for business-critical categories. Layered in time-series forecasting for spending trends and projected cash flow, surfaced as plain-language insights. Shipped the full stack on React/Next.js with a Node.js backend and Supabase for data and auth.",
-          "results": "92% categorization accuracy on labeled transaction data. Users get automated expense categorization, anomaly alerts, and forecast-driven cash-flow insights without manual tracking."
+          "problem": "AI finance assistants can make up numbers, leak personal data or be manipulated by crafted inputs, which is unacceptable when answering questions about someone's money.",
+          "approach": "Built cooperating agents that call finance tools for exact figures, run tasks in parallel, double-check answers and remember past sessions (LangGraph, Llama 3.2 3B via Ollama, Gemini API). Added safety checks for prompt injection, PII redaction and hallucination detection. Compared six forecasting models, including three simple baselines, with walk-forward validation. Built the app as separate services so bank transactions import in the background via Plaid's test environment (FastAPI, Next.js, PostgreSQL).",
+          "results": "Corrected 18 of 18 deliberately wrong drafts with zero fabricated numbers across 66 labeled Q&A cases and 21 scripted tasks in offline testing. Cut average forecast error 42% ($17.29 to $10.03) on unseen days, on 420 days of simulated transactions."
         }
       },
       {
-        "id": "stockmonk", "num": "05", "year": "2023",
-        "title": "Stock Monk", "tag": "NLP · Time Series",
-        "blurb": "LSTM + NLP stock-price predictor that fuses news/social sentiment with historical OHLCV trends.",
-        "stack": ["Python", "TensorFlow", "Keras"],
-        "thumb": "/stockmonk.png",
+        "id": "credit-risk-platform",
+        "num": "02",
+        "year": "2026",
+        "title": "Credit Risk Modeling Platform",
+        "tag": "Machine Learning · Credit Risk",
+        "blurb": "End-to-end loan-default modeling on 2.26 million records, from data cleaning to explainable predictions and fault-tolerant streaming scoring.",
+        "stack": ["Python", "DuckDB", "XGBoost", "Scikit-learn", "MLflow", "SHAP", "Apache Kafka", "PySpark", "Docker Compose", "GitHub Actions"],
+        "thumb": "/credit-risk-platform.png",
         "details": {
-          "role": "Solo build", "duration": "3 months", "team": "1",
-          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/StockMonk" }],
-          "problem": "Equity prediction models that ignore market sentiment miss the dominant short-term signal. The challenge was fusing news/social sentiment with historical price action without the sentiment channel drowning out the time-series.",
-          "approach": "Trained an LSTM on multi-year OHLCV data, fine-tuned a transformer on financial news for sentiment, and concatenated the sentiment embedding with price features at the LSTM input. Used walk-forward validation across market regimes.",
-          "results": "Outperformed price-only baseline by ~12% MAPE on held-out windows. Pipeline runs nightly and emits a daily forecast bundle."
+          "role": "Solo build",
+          "duration": "5 months",
+          "team": "1",
+          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/Credit-Risk-and-Failure-Modeling-Platform" }],
+          "problem": "Lenders need to predict which borrowers will default, explain each decision, check the model treats borrower groups fairly, and keep scoring reliable when systems crash.",
+          "approach": "Built tested data pipelines to clean 2.26 million records across 151 source columns (Python, DuckDB, SQL, Pandas). Benchmarked five model types (Logistic Regression, Random Forest, Histogram Gradient Boosting, XGBoost, neural networks) with MLflow tracking. Explained each prediction and checked performance across 12 borrower groups (SHAP, InterpretML). Built a fault-tolerant streaming scoring pipeline (Apache Kafka, PySpark Structured Streaming, SQLite) with CI and automated tests (GitHub Actions, Pytest).",
+          "results": "Histogram Gradient Boosting reached validation ROC-AUC 0.654, the best of five model types. Zero lost predictions in failure tests (6,000 events recovered, 110 duplicates blocked) at ~1,831 records per second in local load tests. 120 automated tests passing, including Spark integration tests."
         }
       },
       {
-        "id": "sanvad", "num": "06", "year": "2023",
-        "title": "Sanvad", "tag": "Multilingual LLM",
-        "blurb": "Multilingual conversational chatbot built on LLMs and Indic-language models, robust to code-mixed Hinglish.",
-        "stack": ["Python", "Transformers", "LangChain"],
-        "thumb": "/sanvad.png",
+        "id": "food-delivery-platform",
+        "num": "03",
+        "year": "2026",
+        "title": "Food Delivery: End-to-End Data & AI Platform",
+        "tag": "Data Engineering · Analytics AI",
+        "blurb": "An automated data platform that turns seven raw sources into analysis-ready tables, plus an AI assistant that answers plain-English questions from the data.",
+        "stack": ["AWS S3", "Snowflake", "dbt", "Apache Airflow", "SQL", "LightGBM", "ChromaDB", "Llama 3.2 1B"],
+        "thumb": "/food-delivery-platform.png",
         "details": {
-          "role": "ML Engineer", "duration": "3 months", "team": "2",
-          "links": [],
-          "problem": "Most chatbots collapse on Indic-language inputs, especially code-mixed Hinglish, because the tokenizers and retrievers were never trained for it.",
-          "approach": "Routed inputs through language ID, used Indic-tuned encoders for retrieval, and wrapped generation in a LangChain agent that fell back to translation when confidence was low.",
-          "results": "Stable conversational quality across English, Hindi, and code-mixed inputs in user testing."
+          "role": "Solo build",
+          "duration": "2 months",
+          "team": "1",
+          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/food-delivery-data-ai-pipeline" }],
+          "problem": "Food delivery data arrives from many raw sources, and business users need clean tables, simple reporting and answers without writing SQL.",
+          "approach": "Built an automated pipeline through raw, cleaned and business-ready layers (Medallion Architecture) with scheduled runs and data-quality checks, modeled as a star schema (AWS S3, Snowflake, dbt, Airflow). Built a question-answering assistant that turns plain-English questions into Snowflake queries and answers only from the platform's own data (RAG, Text-to-SQL, Llama 3.2 1B, ChromaDB). Trained LightGBM models for churn and delivery time.",
+          "results": "0.888 ROC-AUC for churn prediction and delivery times predicted within 4.7 minutes on average, on synthetic holdout data."
         }
       },
       {
-        "id": "doctorify", "num": "07", "year": "2022",
-        "title": "Doctorify", "tag": "Healthcare CV",
-        "blurb": "Mobile-first disease-triage app for underserved and rural communities.",
-        "stack": ["Flutter", "Python", "Scikit"],
-        "thumb": "/doctorify.png",
+        "id": "precision-aware-inference",
+        "num": "04",
+        "year": "2026",
+        "title": "Precision-Aware Inference for Prompt Injection Detection",
+        "tag": "Model Optimization · LLM Security",
+        "blurb": "A four-member study on running prompt-injection detectors faster with lower-precision models, without losing accuracy.",
+        "stack": ["PyTorch", "CUDA", "BitsAndBytes", "Hugging Face Transformers", "NVIDIA A100"],
+        "thumb": "/precision-aware-inference.png",
         "details": {
-          "role": "Lead", "duration": "5 months", "team": "4",
-          "links": [],
-          "problem": "Rural patients lack access to specialists for triage of common dermatological and ophthalmological conditions.",
-          "approach": "Built a Flutter UI for on-device image capture, server-side classifiers (Scikit + CV) trained on public condition datasets, and a triage flow that escalated urgent cases to clinicians.",
-          "results": "Demoed live triage across three condition classes and reached early clinical advisors for feedback."
+          "role": "Precision-routing gate and shared text preprocessing",
+          "duration": "4 months",
+          "team": "4",
+          "links": [{ "label": "GitHub", "href": "https://github.com/yashchavan11/benchmarking-precision-aware-inference-for-prompt-injection-detection" }],
+          "problem": "Prompt-injection detectors need to screen every input to an LLM, so they must be fast. Compressed (lower-precision) models are faster but can lose accuracy.",
+          "approach": "Built the precision-routing gate that selectively routes inputs between full-size and compressed models (FP32, FP16, INT8). Rebuilt the shared text preprocessing so all models received identical input, keeping the comparison fair. Checked 43,425 labeled prompts for duplicates and confirmed no exact-text overlap across four test sets.",
+          "results": "Selective precision routing cut batched inference time 38% versus full precision while holding 0.742 macro-F1, on par with full precision's 0.7417, on 11,758 held-out prompts."
         }
       },
       {
-        "id": "sprout", "num": "08", "year": "2023",
-        "title": "Sprout", "tag": "Healthcare AI",
-        "blurb": "Postnatal mental-health companion using AI-driven sentiment monitoring with a clinician dashboard.",
-        "stack": ["Flutter", "Python", "AWS"],
-        "thumb": "/sprout.png",
+        "id": "disaster-risk-platform",
+        "num": "05",
+        "year": "2026",
+        "title": "Disaster Risk Analysis Platform",
+        "tag": "Graph Analytics · LLM Apps",
+        "blurb": "A hackathon platform that finds an infrastructure network's most critical links and scores live hazard risk with an LLM. Built at InnovAIte Hackathon 2026.",
+        "stack": ["Python", "NetworkX", "SciPy", "LangChain", "Groq", "GPT-OSS-120B", "Pydantic", "FastAPI"],
+        "thumb": "/disaster-risk-platform.png",
         "details": {
-          "role": "ML + Backend", "duration": "4 months", "team": "3",
-          "links": [],
-          "problem": "Postpartum mental-health symptoms often go undetected because there's no low-friction way for new parents to journal and surface concerning patterns to clinicians.",
-          "approach": "Flutter app for daily voice/text journaling, Python backend with a fine-tuned sentiment model, AWS deployment, and a clinician dashboard for trend review.",
-          "results": "Pilot ran with a small cohort. Sentiment trends correlated with self-reported PHQ-9 deltas across the cohort."
+          "role": "Graph analysis, LLM risk scoring and backend API",
+          "duration": "36 hours",
+          "team": "5",
+          "links": [{ "label": "GitHub", "href": "https://github.com/vrmaverick/Not_doomsday" }],
+          "problem": "During disasters, responders need to know which infrastructure links matter most, which routes stay fastest, and how risky current hazard conditions are.",
+          "approach": "Turned OpenStreetMap data into a graph and ran centrality and shortest-path analysis (NetworkX, SciPy). Fed real-time data from five NOAA API endpoints to an LLM that returns structured, schema-checked risk outputs (Groq, GPT-OSS-120B, LangChain, Pydantic). Built the backend API serving the analysis to the map interface (FastAPI).",
+          "results": "Integrated into a five-member team's platform combining six hazard detection modules, eight-plus external APIs and a RAG pipeline over 176,000 historical documents."
+        }
+      },
+      {
+        "id": "gestureauth",
+        "num": "06",
+        "year": "2026",
+        "title": "GestureAuth",
+        "tag": "Computer Vision · Authentication",
+        "blurb": "A prototype login that verifies users by the number of fingers they show a webcam, running entirely on the device. Built at RedHat Open Accelerator Hackathon 2026.",
+        "stack": ["Python", "MediaPipe", "OpenCV", "FastAPI", "Pydantic", "Firebase Authentication", "Redis"],
+        "thumb": "/gestureauth.png",
+        "details": {
+          "role": "Hand detection, front end and backend authentication service",
+          "duration": "1 day",
+          "team": "5",
+          "links": [{ "label": "GitHub", "href": "https://github.com/vrmaverick/VLM_authentication" }],
+          "problem": "Explored a login that verifies users with hand gestures instead of typed passwords, running entirely on the device so no camera data leaves it.",
+          "approach": "Built the hand detection that verifies four-digit finger-count challenges, requiring agreement across at least two of three frames per digit to avoid misreads (MediaPipe, OpenCV). Built the front end and the backend authentication service with token verification, session management and time-limited one-time passwords (FastAPI, Pydantic, Firebase Authentication, Redis). Teammates added experimental local face verification and spoken trigger-word detection.",
+          "results": "Working on-device login prototype, built in one day by a five-member team."
+        }
+      },
+      {
+        "id": "neuromap",
+        "num": "07",
+        "year": "2025",
+        "title": "NeuroMap: 3D Brain Tumor Segmentation with Uncertainty",
+        "tag": "Medical Imaging · Deep Learning",
+        "blurb": "A 3D model that outlines brain tumor regions in MRI scans and shows where it is unsure, so a reviewer knows which outlines to double-check.",
+        "stack": ["PyTorch", "MONAI", "NiBabel", "NumPy"],
+        "thumb": "/neuromap.png",
+        "details": {
+          "role": "Solo build",
+          "duration": "3 months",
+          "team": "1",
+          "links": [{ "label": "GitHub", "href": "https://github.com/Codezy93/NeuroMap" }],
+          "problem": "Segmenting tumors in 3D MRI scans is memory-heavy, and a model's outline is only useful to a reviewer if they know where it might be wrong.",
+          "approach": "Trained a 3D U-Net on 484 MRI cases using four scan types per case, with intensity normalization, resampling and balanced patch sampling (PyTorch, MONAI, NiBabel). Fit training and prediction within limited GPU memory by processing overlapping sections, using mixed precision and caching data. Produced voxel-level uncertainty maps with Monte Carlo Dropout.",
+          "results": "Voxel-level uncertainty maps that highlight which regions of each tumor outline to double-check, with 3D training fit within limited GPU memory."
         }
       }
     ]
@@ -222,7 +243,7 @@
     "id": "stack",
     "chapter": "— CHAPTER 02 / THE STACK",
     "heading": { "pre": "What I", "accent": "build", "post": " with." },
-    "sub": "A focused set of technologies selected for depth and measurable production impact — from PyTorch research to AWS inference at scale.",
+    "sub": "Tools I use to build ML models, data pipelines, and applications on AWS.",
     "ctaAll": {
       "label": "View certifications",
       "meta": "AWS · COURSERA · DEEPLEARNING.AI",
@@ -230,14 +251,13 @@
       "icon": "cert"
     },
     "groups": [
-      { "group": "AI / ML Frameworks", "items": ["PyTorch","TensorFlow","Keras","Scikit-Learn","XGBoost","MONAI","Transformers","LangChain","sentence-transformers","Ultralytics/YOLOv8"] },
-      { "group": "ML Systems",         "items": ["Mixed Precision (AMP)","Sliding-Window Inference","Monte Carlo Dropout","RAG","Vector Search","Retrieval Eval (MRR, top-k)","Augmentation Pipelines","Conformal Prediction"] },
-      { "group": "Data & Viz",         "items": ["Pandas","NumPy","OpenCV","Matplotlib","Plotly","Jupyter","Streamlit","Power BI"] },
-      { "group": "Web & App",          "items": ["React","Next.js","Node.js","FastAPI","Flask","Express","Tailwind","Electron","Supabase"] },
-      { "group": "Languages",          "items": ["Python","C++","TypeScript","JavaScript","SQL","Bash","Java","HTML","CSS"] },
-      { "group": "Cloud & MLOps",      "items": ["AWS","SageMaker","EC2","S3","EKS","Lambda","API Gateway","Docker","MLflow","CI/CD","Git","Linux","W&B"] },
-      { "group": "Data Stores",        "items": ["PostgreSQL","MySQL","MongoDB","ChromaDB","Redis","Kafka","Snowflake","Cassandra","Firebase"] },
-      { "group": "Tools",              "items": ["Postman","Figma","Selenium","Grafana","GitHub Actions"] }
+      {"group": "Languages", "items": ["Python", "SQL", "TypeScript", "C", "C++", "Rust", "ASM"]},
+      {"group": "Machine Learning", "items": ["PyTorch", "Scikit-learn", "XGBoost", "LightGBM", "SHAP", "Hugging Face Transformers", "CUDA", "NumPy", "Pandas", "Matplotlib", "Plotly", "SciPy", "statsmodels"]},
+      {"group": "Computer Vision", "items": ["Ultralytics YOLOv8", "OpenCV", "MediaPipe", "MONAI", "Roboflow"]},
+      {"group": "LLM Applications", "items": ["LangGraph", "LangChain", "Ollama", "Gemini API", "ChromaDB", "Claude", "OpenAI", "Groq"]},
+      {"group": "Data Engineering", "items": ["DuckDB", "Snowflake", "dbt", "Apache Airflow", "Apache Kafka", "PySpark", "DVC"]},
+      {"group": "Backend & Web", "items": ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Firebase", "Flask", "Django"]},
+      {"group": "Cloud & MLOps", "items": ["AWS S3", "AWS Lambda", "Amazon Lex", "Amazon Connect", "Docker", "MLflow", "GitHub Actions", "GitLab"]}
     ]
   },
   "experience": {
@@ -247,19 +267,33 @@
     "sub": "Production deployments, real-time pipelines, and measurable outcomes where research ideas become reliable software.",
     "items": [
       {
+        "from": "Sep 2026",
+        "to": "Dec 2026",
+        "title": "Student Collaborator (MLOps Course Industry Project)",
+        "org": "Nonstop Health × Northeastern University",
+        "loc": "Boston, USA",
+        "blurb": "Built Member360, a voice assistant that answers routine healthcare billing questions for Nonstop Health, as part of a six-member team. Owned the Lex bot, call flow, and cost and performance analysis.",
+        "highlights": [
+          "Projected cutting average call time 60% (10 to 4 minutes) and cost per call 83% ($3 to $0.50), from call transcripts and 50+ trial runs against baselines provided by Nonstop Health.",
+          "Built the Amazon Lex bot and call flow on Amazon Connect, integrated with a company-configured LLM, with guardrails, access control and hand-off to a live agent.",
+          "Built a stand-in payment-data service that simulated card balances, charges and transactions, so the bot could be tested end to end while data privacy restrictions kept real records off-limits.",
+          "Secured 2nd place out of 22 teams at Northeastern University's MLOps Expo."
+        ],
+        "stack": ["Amazon Lex", "Amazon Connect", "AWS Lambda", "API Gateway", "IAM", "Amazon CloudWatch", "LLMs"]
+      },
+      {
         "from": "Jan 2024",
         "to": "Apr 2024",
-        "title": "AI Engineering Intern",
+        "title": "AI Intern",
         "org": "MobiNext Technologies",
-        "loc": "Navi Mumbai, IN",
-        "blurb": "Worked on the production CV pipeline behind MobiNext's surveillance ecosystem — from model fine-tuning to AWS deployment to operator-facing tools.",
+        "loc": "Navi Mumbai, India",
+        "blurb": "Built a prototype object-detection system that spots construction-site hazards in video, from data collection through model training.",
         "highlights": [
-          "Architected a modular AWS infrastructure (EC2, S3, EKS, Lambda, API Gateway) serving real-time YOLOv8 inference across 120 IP cameras at 12 sites, hitting 99.98% uptime under sustained load.",
-          "Fine-tuned four YOLOv8 detection models with custom PyTorch training pipelines, improving mAP by 20.3% and cutting false positives by 60% on held-out evaluation sets.",
-          "Lifted night-time detection accuracy by 35% via CLAHE preprocessing and HSV color-space augmentations — preprocessing-driven gains where retraining was infeasible.",
-          "Rebuilt the operator ROI-selection tool in React after watching site staff struggle with the original CLI workflow, eliminating engineering support for routine camera reconfigurations."
+          "Adapted a pretrained object-detection model to spot construction-site hazards in video at 8 frames per second, using ~5,000 images across four object classes that were collected, cleaned and annotated.",
+          "Cut false alarms 60% and raised validation mAP 20.3% relative to baseline by training on varied, altered copies of each image, so the model handled unfamiliar footage.",
+          "Raised nighttime detection accuracy 35% by brightening dark, low-contrast footage before detection."
         ],
-        "stack": ["Python","PyTorch","Ultralytics/YOLOv8","Flask","OpenCV","React","AWS EC2","AWS S3","AWS EKS","AWS Lambda","AWS API Gateway","Docker"]
+        "stack": ["Python", "YOLOv8", "Ultralytics", "OpenCV", "Roboflow"]
       }
     ]
   },
