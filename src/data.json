@@ -303,7 +303,7 @@
     "heading": { "pre": "Academic", "accent": "foundation", "post": "." },
     "sub": "Rigorous training that shaped my approach to ML, systems thinking, and practical problem-solving.",
     "items": [
-      { "from": "Sept 2025", "to": "Dec 2027", "degree": "M.S. in Artificial Intelligence",        "org": "Northeastern University · Khoury College of Computer Sciences", "loc": "Boston, MA",  "gpa": "3.67 / 4.0",  "notes": "Coursework in Deep Learning, Information Theory, Optimization, and ML Systems." },
+      { "from": "Sept 2025", "to": "Dec 2027", "degree": "M.S. in Artificial Intelligence",        "org": "Northeastern University · Khoury College of Computer Sciences", "loc": "Boston, MA",  "gpa": "3.778 / 4.0",  "notes": "Coursework in Algorithms, Foundations of AI, Applied Programming and Data Preprocessing, Machine Learning Operations, Linear Algebra and Probability for Machine Learning, and Machine Learning and Pattern Recognition." },
       { "from": "Sept 2020", "to": "Oct 2024",  "degree": "B.Tech · Computer Science & Engineering", "org": "Vellore Institute of Technology · SCOPE",                        "loc": "Bhopal, IN", "gpa": "8.17 / 10",   "notes": "Focused on CS fundamentals with hands-on work through the Linux, SDE, and Health Informatics Clubs." }
     ]
   },
